@@ -1,0 +1,1 @@
+export default function Channel(){return <main style={{padding:30}}><div style={{height:180,background:'#222',borderRadius:12}}></div><h1>Channel</h1><p style={{color:'#aaa'}}>Subscribers · 0</p><button style={{padding:'10px 22px',borderRadius:20}}>Subscribe</button><h2>Videos</h2><p style={{color:'#aaa'}}>No public videos yet.</p></main>}

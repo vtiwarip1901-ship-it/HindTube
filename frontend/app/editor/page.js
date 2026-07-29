@@ -1,0 +1,10 @@
+'use client';
+import{useEffect,useState}from'react';
+const API=process.env.NEXT_PUBLIC_API_URL||'http://localhost:4000/api';
+export default function Editor(){
+ const [videos,setVideos]=useState([]),[selected,setSelected]=useState(null),[title,setTitle]=useState(''),[desc,setDesc]=useState(''),[visibility,setVisibility]=useState('public'),[msg,setMsg]=useState('');
+ useEffect(()=>{const t=localStorage.getItem('hindtube_token');if(t)fetch(API+'/my/videos',{headers:{Authorization:'Bearer '+t}}).then(r=>r.json()).then(setVideos)},[]);
+ function pick(v){setSelected(v);setTitle(v.title);setDesc(v.description||'');setVisibility(v.visibility||'public')}
+ async function save(){const t=localStorage.getItem('hindtube_token');const r=await fetch(API+'/videos/'+selected.id,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({title,description:desc,visibility})});setMsg(r.ok?'Saved':'Save failed')}
+ return <main style={{maxWidth:1000,margin:'auto',padding:28}}><h1>Video Editor</h1><div style={{display:'grid',gridTemplateColumns:'1fr 1.5fr',gap:20}}><div>{videos.map(v=><button key={v.id} onClick={()=>pick(v)} style={{display:'block',width:'100%',textAlign:'left',padding:14,marginBottom:8,background:'#181818',color:'#fff',border:'1px solid #333',borderRadius:8}}>{v.title}</button>)}</div>{selected?<section><h2>Edit video</h2><input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Title"/><textarea value={desc} onChange={e=>setDesc(e.target.value)} placeholder="Description"/><select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select><button onClick={save}>Save changes</button><p>{msg}</p></section>:<p>Select a video.</p>}</div><style jsx>{`input,textarea,select{display:block;width:100%;padding:13px;margin:10px 0;background:#111;color:#fff;border:1px solid #444;border-radius:8px}textarea{min-height:140px}button{padding:11px 18px;background:#ff3030;color:#fff;border:0;border-radius:8px;cursor:pointer}`}</style></main>
+}

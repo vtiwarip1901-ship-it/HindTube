@@ -1,0 +1,3 @@
+-- Optional development seed. Add your own users/channels/videos after startup.
+-- Example:
+-- INSERT INTO users(username,email,password_hash) VALUES ('demo','demo@example.com','REPLACE_WITH_BCRYPT_HASH');

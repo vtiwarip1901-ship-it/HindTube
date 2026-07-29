@@ -1,0 +1,3 @@
+'use client';
+import {useState} from 'react';
+export default function Upload(){const [file,setFile]=useState(null);const [title,setTitle]=useState('');return <main style={{maxWidth:700,margin:'50px auto',padding:25}}><h1>Upload to HindTube</h1><input placeholder="Video title" value={title} onChange={e=>setTitle(e.target.value)}/><div style={{border:'2px dashed #555',padding:60,textAlign:'center',marginTop:20}}><input type="file" accept="video/*" onChange={e=>setFile(e.target.files?.[0]||null)}/>{file&&<p>{file.name}</p>}</div><button style={{marginTop:20,padding:14}}>Upload video</button><p style={{color:'#999'}}>Storage/encoding integration is the next implementation block.</p></main>}

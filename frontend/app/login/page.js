@@ -1,0 +1,8 @@
+'use client';
+import {useState} from 'react';
+const API=process.env.NEXT_PUBLIC_API_URL||'http://localhost:4000/api';
+export default function Login(){
+ const [mode,setMode]=useState('login'),[form,setForm]=useState({username:'',email:'',password:''}),[msg,setMsg]=useState('');
+ async function submit(e){e.preventDefault();setMsg('');const path=mode==='login'?'login':'signup';const r=await fetch(`${API}/auth/${path}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)});const d=await r.json();if(!r.ok)return setMsg(d.error||'Something went wrong');localStorage.setItem('hindtube_token',d.token);setMsg('Success! You are logged in.');}
+ return <main style={{maxWidth:420,margin:'80px auto',padding:28,background:'#181818',borderRadius:16}}><h1 style={{color:'#ff3030'}}>HindTube</h1><h2>{mode==='login'?'Sign in':'Create account'}</h2>{mode==='signup'&&<input placeholder="Username" value={form.username} onChange={e=>setForm({...form,username:e.target.value})}/>}<input placeholder="Email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/><input placeholder="Password" type="password" value={form.password} onChange={e=>setForm({...form,password:e.target.value})}/><button onClick={submit}>{mode==='login'?'Login':'Sign up'}</button><p>{msg}</p><a onClick={()=>setMode(mode==='login'?'signup':'login')}>{mode==='login'?'Create a new account':'Already have an account?'}</a><style jsx>{`input{display:block;width:100%;padding:13px;margin:12px 0;background:#101010;border:1px solid #444;color:#fff;border-radius:8px}button{width:100%;padding:13px;background:#ff3030;color:#fff;border:0;border-radius:8px;margin:10px 0;cursor:pointer}a{cursor:pointer;color:#aaa}`}</style></main>
+}
